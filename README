@@ -1,0 +1,72 @@
+## Monitoring a Containerized URL Shortener Webservice
+
+This project contains a complete URL shortener webservice with a React frontend, a Node.js (Express) backend, and a monitoring stack consisting of Prometheus and Grafana. The entire application is containerized using Docker and managed with Docker Compose.
+
+## Project Structure
+
+- frontend/: Contains the React application for the user interface.
+
+- backend/: Contains the Express.js application and SQLite database for URL shortening logic.
+
+- nginx/: Contains the Nginx configuration for the reverse proxy.
+
+- docker-compose.yml: Defines all the services (frontend, backend, nginx, prometheus, grafana).
+
+- prometheus.yml: Configuration file for Prometheus to scrape metrics from the backend.
+
+## Prerequisites
+
+- Docker
+
+- Docker Compose
+
+## Getting Started
+
+1. Clone the repository:
+
+```
+git clone <repository-url>
+cd <repository-directory>
+```
+
+2. Build and run the application:
+
+```
+docker-compose up --build
+```
+
+This command will build the Docker images for the frontend and backend services and start all the containers defined in the docker-compose.yml file.
+
+3. Access the services:
+
+- URL Shortener Application: Open your browser and navigate to http://localhost. The Nginx reverse proxy will route you to the React frontend.
+
+- Backend API: The backend is accessible through the Nginx proxy at http://localhost/api. For example, the shorten endpoint is at http://localhost/api/shorten.
+
+- Prometheus: Access the Prometheus UI at http://localhost:9090.
+
+- Grafana: Access the Grafana UI at http://localhost:9091. The default login is admin / admin.
+
+## How It Works
+
+- The React frontend provides a simple interface to enter a long URL.
+
+- When a URL is submitted, it makes a POST request to the /api/shorten endpoint.
+
+- The Nginx reverse proxy forwards this request to the Express backend.
+
+- The backend generates a short code, stores the mapping in a SQLite database, and returns the short URL.
+
+- When a short URL is accessed, the backend looks up the long URL and redirects the user.
+
+- Prometheus is configured to scrape metrics from the backend (this will require instrumenting the backend code with a Prometheus client, as per Week 2 of the project plan).
+
+- Grafana can be configured to use Prometheus as a data source to visualize the metrics.
+
+## Next Steps (Based on Project Plan)
+
+- Week 2: Instrument the backend with custom Prometheus metrics.
+
+- Week 3: Build a Grafana dashboard to visualize the metrics.
+
+- Week 4: Configure alerting, enable data persistence for the database, and finalize documentation.
